@@ -2,16 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../core/api.dart';
+import '../core/theme.dart';
 
 /// شيت كود الدعوة: الكود + نسخ + عدد الأعضاء.
 Future<void> showInviteSheet(BuildContext context, Group group) {
   return showModalBottomSheet(
     context: context,
     showDragHandle: true,
-    backgroundColor: Colors.white,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-    ),
+    backgroundColor: B.card,
     builder: (context) => _InviteSheet(group: group),
   );
 }
@@ -37,7 +35,6 @@ class _InviteSheetState extends State<_InviteSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
       child: Column(
@@ -46,30 +43,36 @@ class _InviteSheetState extends State<_InviteSheet> {
         children: [
           const Text(
             'كود الدعوة',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+            style: TextStyle(
+                fontFamily: 'Cairo',
+                fontSize: 19,
+                fontWeight: FontWeight.w700,
+                color: B.navy),
           ),
           const SizedBox(height: 6),
           Text(
             'ابعت الكود ده لأي حد عايز يدخل مجموعة «${widget.group.name}».',
-            style: const TextStyle(fontSize: 14, color: Color(0xFF5B6B66)),
+            style: const TextStyle(
+                fontFamily: 'Cairo', fontSize: 13.5, color: B.muted),
           ),
           const SizedBox(height: 18),
           Container(
             padding: const EdgeInsets.symmetric(vertical: 20),
             decoration: BoxDecoration(
-              color: const Color(0xFFF2F6F5),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFDDE7E4)),
+              color: B.paper,
+              borderRadius: BorderRadius.circular(B.r16),
+              border: Border.all(color: B.line),
             ),
             child: Center(
               child: Text(
                 widget.group.inviteCode,
                 textDirection: TextDirection.ltr,
-                style: TextStyle(
+                style: const TextStyle(
+                  fontFamily: 'Cairo',
                   fontSize: 30,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 6,
-                  color: scheme.primary,
+                  color: B.blue,
                 ),
               ),
             ),
@@ -95,7 +98,8 @@ class _InviteSheetState extends State<_InviteSheet> {
           Center(
             child: Text(
               _members == null ? ' ' : 'الأعضاء: $_members',
-              style: const TextStyle(fontSize: 13, color: Color(0xFF8A9A95)),
+              style: const TextStyle(
+                  fontFamily: 'Cairo', fontSize: 12.5, color: B.faint),
             ),
           ),
         ],

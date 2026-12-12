@@ -6,6 +6,8 @@ import 'package:latlong2/latlong.dart';
 import '../core/api.dart';
 import '../core/location_service.dart';
 import '../core/store.dart';
+import '../core/theme.dart';
+import '../widgets/avatar.dart';
 import '../main.dart';
 
 class MapScreen extends StatefulWidget {
@@ -74,7 +76,21 @@ class _MapScreenState extends State<MapScreen> {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: Text('خريطة ${widget.group.name}')),
+      appBar: AppBar(
+        titleSpacing: 0,
+        title: Row(
+          children: [
+            InitialsAvatar(name: widget.group.name, size: 36),
+            const SizedBox(width: 12),
+            Text('خريطة ${widget.group.name}',
+                style: const TextStyle(
+                    fontFamily: 'Cairo',
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                    color: B.navy)),
+          ],
+        ),
+      ),
       body: StreamBuilder<List<MemberLocation>>(
         stream: _stream,
         builder: (context, snapshot) {
@@ -132,26 +148,24 @@ class _MapScreenState extends State<MapScreen> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 14, vertical: 10),
                         decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(14),
-                          boxShadow: const [
-                            BoxShadow(
-                                color: Color(0x14000000),
-                                blurRadius: 12,
-                                offset: Offset(0, 4)),
-                          ],
+                          color: B.card,
+                          borderRadius: BorderRadius.circular(B.r16),
+                          boxShadow: B.shadow,
                         ),
                         child: Row(
                           children: [
-                            Icon(Icons.people_alt_rounded,
-                                size: 18, color: scheme.primary),
+                            const Icon(Icons.people_alt_rounded,
+                                size: 18, color: B.blue),
                             const SizedBox(width: 8),
                             Text(
                               members.isEmpty
                                   ? 'محدش بيشارك موقعه دلوقتي'
                                   : '${members.length} عضو بيشاركوا موقعهم',
                               style: const TextStyle(
-                                  fontSize: 13, fontWeight: FontWeight.w600),
+                                  fontFamily: 'Cairo',
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  color: B.navy),
                             ),
                           ],
                         ),
@@ -166,7 +180,7 @@ class _MapScreenState extends State<MapScreen> {
                   child: Text(
                     _error!,
                     style: const TextStyle(
-                        color: Color(0xFFB3261E), fontSize: 13),
+                        fontFamily: 'Cairo', color: B.danger, fontSize: 13),
                   ),
                 ),
               _People(
@@ -184,8 +198,7 @@ class _MapScreenState extends State<MapScreen> {
                   ),
                   label: Text(_sharing ? 'وقّف مشاركة موقعي' : 'شارك موقعي'),
                   style: FilledButton.styleFrom(
-                    backgroundColor:
-                        _sharing ? const Color(0xFF8A9A95) : scheme.primary,
+                    backgroundColor: _sharing ? B.navy : B.blue,
                   ),
                 ),
               ),
@@ -215,22 +228,23 @@ class _Pin extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
           decoration: BoxDecoration(
-            color: mine ? primary : Colors.white,
+            color: mine ? B.blue : B.card,
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: primary, width: 1.2),
+            border: Border.all(color: B.blue, width: 1.2),
           ),
           child: Text(
             name,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
+              fontFamily: 'Cairo',
               fontSize: 11,
               fontWeight: FontWeight.w700,
-              color: mine ? Colors.white : primary,
+              color: mine ? Colors.white : B.navy,
             ),
           ),
         ),
-        Icon(Icons.place_rounded, color: primary, size: 22),
+        const Icon(Icons.place_rounded, color: B.blue, size: 22),
       ],
     );
   }
@@ -260,9 +274,9 @@ class _People extends StatelessWidget {
       constraints: const BoxConstraints(maxHeight: 132),
       margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFE7ECEA)),
+        color: B.card,
+        borderRadius: BorderRadius.circular(B.r16),
+        boxShadow: B.softShadow,
       ),
       child: ListView(
         shrinkWrap: true,
@@ -273,8 +287,8 @@ class _People extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 5),
               child: Row(
                 children: [
-                  Icon(Icons.person_pin_circle_rounded,
-                      size: 18, color: primary),
+                  const Icon(Icons.person_pin_circle_rounded,
+                      size: 18, color: B.blue),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -282,7 +296,10 @@ class _People extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                          fontSize: 14, fontWeight: FontWeight.w600),
+                          fontFamily: 'Cairo',
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: B.navy),
                     ),
                   ),
                   Text(
@@ -291,7 +308,9 @@ class _People extends StatelessWidget {
                         : _dist(LatLng(me.first.lat, me.first.lon),
                             LatLng(m.lat, m.lon)),
                     style: const TextStyle(
-                        fontSize: 12.5, color: Color(0xFF7B8B86)),
+                        fontFamily: 'Cairo',
+                        fontSize: 12.5,
+                        color: B.muted),
                   ),
                 ],
               ),

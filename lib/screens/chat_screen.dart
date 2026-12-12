@@ -8,7 +8,10 @@ import 'package:record/record.dart';
 
 import '../core/api.dart';
 import '../core/store.dart';
+import '../core/theme.dart';
 import '../core/watcher.dart';
+import '../widgets/avatar.dart';
+import '../widgets/empty_state.dart';
 import '../main.dart';
 import '../widgets/invite_sheet.dart';
 import 'map_screen.dart';
@@ -169,14 +172,28 @@ class _ChatScreenState extends State<ChatScreen> {
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        titleSpacing: 0,
+        title: Row(
           children: [
-            Text(widget.group.name,
-                maxLines: 1, overflow: TextOverflow.ellipsis),
-            const Text(
-              'اضغط على الخريطة تشوف مكان الأعضاء',
-              style: TextStyle(fontSize: 11, color: Color(0xFF8A9A95)),
+            InitialsAvatar(name: widget.group.name, size: 40),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(widget.group.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          fontFamily: 'Cairo',
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                          color: B.navy)),
+                  Text('اضغط الخريطة تشوف مكان الأعضاء',
+                      style: Theme.of(context).textTheme.labelSmall),
+                ],
+              ),
             ),
           ],
         ),
@@ -184,13 +201,14 @@ class _ChatScreenState extends State<ChatScreen> {
           IconButton(
             tooltip: 'الخريطة',
             onPressed: _openMap,
-            icon: const Icon(Icons.map_rounded),
+            icon: const Icon(Icons.map_rounded, color: B.navy),
           ),
           IconButton(
             tooltip: 'كود الدعوة',
             onPressed: () => showInviteSheet(context, widget.group),
-            icon: const Icon(Icons.person_add_alt_rounded),
+            icon: const Icon(Icons.person_add_alt_rounded, color: B.navy),
           ),
+          const SizedBox(width: 4),
         ],
       ),
       body: Column(
@@ -221,15 +239,10 @@ class _ChatScreenState extends State<ChatScreen> {
                   });
                 }
                 if (messages.isEmpty) {
-                  return const Center(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 40),
-                      child: Text(
-                        'مفيش رسايل لسه. اكتب أول رسالة.',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: Color(0xFF8A9A95)),
-                      ),
-                    ),
+                  return const EmptyState(
+                    icon: Icons.chat_bubble_outline_rounded,
+                    title: 'ابدأ الكلام',
+                    subtitle: 'اكتب أول رسالة، أو سجّل رسالة صوتية من الزرار اللي تحت.',
                   );
                 }
                 return ListView.builder(
@@ -260,15 +273,16 @@ class _ChatScreenState extends State<ChatScreen> {
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 12, vertical: 4),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFEDF1F0),
+                                  color: B.card,
                                   borderRadius: BorderRadius.circular(20),
+                                  boxShadow: B.softShadow,
                                 ),
                                 child: Text(
                                   formatDay(msg.createdAt),
-                                  style: const TextStyle(
-                                    fontSize: 11,
-                                    color: Color(0xFF7B8B86),
-                                  ),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .labelSmall
+                                      ?.copyWith(fontSize: 11.5),
                                 ),
                               ),
                             ),
@@ -332,14 +346,14 @@ class _Bubble extends StatelessWidget {
         margin: EdgeInsets.only(top: showHeader ? 10 : 2, bottom: 2),
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
         decoration: BoxDecoration(
-          color: mine ? primary : Colors.white,
+          color: mine ? B.blue : B.card,
           borderRadius: BorderRadiusDirectional.only(
-            topStart: const Radius.circular(16),
-            topEnd: const Radius.circular(16),
-            bottomStart: Radius.circular(mine ? 16 : 4),
-            bottomEnd: Radius.circular(mine ? 4 : 16),
+            topStart: const Radius.circular(18),
+            topEnd: const Radius.circular(18),
+            bottomStart: Radius.circular(mine ? 18 : 6),
+            bottomEnd: Radius.circular(mine ? 6 : 18),
           ),
-          border: mine ? null : Border.all(color: const Color(0xFFE7ECEA)),
+          boxShadow: mine ? null : B.softShadow,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -352,7 +366,9 @@ class _Bubble extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w700,
-                    color: mine ? Colors.white.withValues(alpha: 0.9) : primary,
+                    color: mine
+                        ? Colors.white.withValues(alpha: 0.92)
+                        : B.blue,
                   ),
                 ),
               ),
@@ -367,9 +383,10 @@ class _Bubble extends StatelessWidget {
               Text(
                 message.body,
                 style: TextStyle(
+                  fontFamily: 'Cairo',
                   fontSize: 15,
-                  height: 1.35,
-                  color: mine ? Colors.white : const Color(0xFF15201D),
+                  height: 1.55,
+                  color: mine ? Colors.white : B.navy,
                 ),
               ),
             const SizedBox(height: 3),
@@ -378,10 +395,11 @@ class _Bubble extends StatelessWidget {
               child: Text(
                 formatTime(message.createdAt),
                 style: TextStyle(
+                  fontFamily: 'Cairo',
                   fontSize: 10.5,
                   color: mine
-                      ? Colors.white.withValues(alpha: 0.75)
-                      : const Color(0xFF9AA9A4),
+                      ? Colors.white.withValues(alpha: 0.7)
+                      : B.faint,
                 ),
               ),
             ),
@@ -451,7 +469,7 @@ class _VoiceBubbleState extends State<VoiceBubble> {
 
   @override
   Widget build(BuildContext context) {
-    final fg = widget.mine ? Colors.white : const Color(0xFF15201D);
+    final fg = widget.mine ? Colors.white : B.navy;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -465,12 +483,12 @@ class _VoiceBubbleState extends State<VoiceBubble> {
               shape: BoxShape.circle,
               color: widget.mine
                   ? Colors.white.withValues(alpha: 0.22)
-                  : widget.primary.withValues(alpha: 0.12),
+                  : B.blue.withValues(alpha: 0.12),
             ),
             child: Icon(
               _playing ? Icons.stop_rounded : Icons.play_arrow_rounded,
               size: 22,
-              color: widget.mine ? Colors.white : widget.primary,
+              color: widget.mine ? Colors.white : B.blue,
             ),
           ),
         ),
@@ -479,7 +497,7 @@ class _VoiceBubbleState extends State<VoiceBubble> {
             size: 18,
             color: widget.mine
                 ? Colors.white.withValues(alpha: 0.9)
-                : widget.primary),
+                : B.blue),
         const SizedBox(width: 8),
         Text(_label, style: TextStyle(fontSize: 13, color: fg)),
       ],
@@ -504,18 +522,18 @@ class _RecordingBar extends StatelessWidget {
     final r = seconds % 60;
     final label = '$m:${r.toString().padLeft(2, '0')}';
     return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(top: BorderSide(color: Color(0xFFE7ECEA))),
-      ),
+      decoration: const BoxDecoration(color: B.card, boxShadow: B.shadow),
       padding: EdgeInsets.fromLTRB(
-          12, 10, 12, 10 + MediaQuery.of(context).viewPadding.bottom),
+          B.s16, 12, B.s16, 12 + MediaQuery.of(context).viewPadding.bottom),
       child: Row(
         children: [
-          const Icon(Icons.fiber_manual_record, color: Color(0xFFD93F3F), size: 18),
+          const Icon(Icons.fiber_manual_record, color: B.danger, size: 18),
           const SizedBox(width: 8),
           Text('جاري التسجيل  $label',
-              style: const TextStyle(fontWeight: FontWeight.w600)),
+              style: const TextStyle(
+                  fontFamily: 'Cairo',
+                  fontWeight: FontWeight.w700,
+                  color: B.navy)),
           const Spacer(),
           TextButton(onPressed: onCancel, child: const Text('إلغاء')),
           const SizedBox(width: 4),
@@ -552,12 +570,9 @@ class _Composer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(top: BorderSide(color: Color(0xFFE7ECEA))),
-      ),
+      decoration: const BoxDecoration(color: B.card, boxShadow: B.shadow),
       padding: EdgeInsets.fromLTRB(
-          12, 10, 12, 10 + MediaQuery.of(context).viewPadding.bottom),
+          B.s16, 12, B.s16, 12 + MediaQuery.of(context).viewPadding.bottom),
       child: Row(
         children: [
           Expanded(
@@ -579,12 +594,12 @@ class _Composer extends StatelessWidget {
             width: 44,
             height: 44,
             child: Material(
-              color: const Color(0xFFEDF1F0),
-              borderRadius: BorderRadius.circular(14),
+              color: B.paper,
+              borderRadius: BorderRadius.circular(B.r12),
               child: InkWell(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(B.r12),
                 onTap: sending ? null : onMic,
-                child: Icon(Icons.mic_rounded, color: primary, size: 22),
+                child: const Icon(Icons.mic_rounded, color: B.navy, size: 22),
               ),
             ),
           ),
@@ -593,10 +608,10 @@ class _Composer extends StatelessWidget {
             width: 48,
             height: 48,
             child: Material(
-              color: primary,
-              borderRadius: BorderRadius.circular(14),
+              color: B.blue,
+              borderRadius: BorderRadius.circular(B.r12),
               child: InkWell(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(B.r12),
                 onTap: sending ? null : onSend,
                 child: const Icon(Icons.send_rounded,
                     color: Colors.white, size: 20),

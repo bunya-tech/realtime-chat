@@ -5,8 +5,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'core/config.dart';
 import 'core/notifications.dart';
 import 'core/store.dart';
-import 'screens/name_screen.dart';
+import 'core/theme.dart';
 import 'screens/groups_screen.dart';
+import 'screens/name_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -24,7 +25,6 @@ class BunyaChatApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = ColorScheme.fromSeed(seedColor: kBunyaSeed);
     return MaterialApp(
       title: AppConfig.appName,
       debugShowCheckedModeBanner: false,
@@ -36,9 +36,7 @@ class BunyaChatApp extends StatelessWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       theme: bunyaTheme(),
-      home: Store.hasName
-          ? const GroupsScreen()
-          : const NameScreen(),
+      home: Store.hasName ? const GroupsScreen() : const NameScreen(),
     );
   }
 }
@@ -79,62 +77,6 @@ void showError(BuildContext context, Object e) {
     msg = 'الكود ده مستخدم بالفعل، جرّب تاني.';
   }
   ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(
-      content: Text(msg, textDirection: TextDirection.rtl),
-      behavior: SnackBarBehavior.floating,
-    ),
-  );
-}
-
-const Color kBunyaSeed = Color(0xFF0F6E5C);
-
-ThemeData bunyaTheme() {
-  final scheme = ColorScheme.fromSeed(seedColor: kBunyaSeed);
-  return ThemeData(
-      useMaterial3: true,
-      colorScheme: scheme,
-      scaffoldBackgroundColor: const Color(0xFFF6F7F9),
-      appBarTheme: AppBarTheme(
-        backgroundColor: Colors.white,
-        foregroundColor: const Color(0xFF15201D),
-        elevation: 0,
-        scrolledUnderElevation: 0.5,
-        centerTitle: false,
-        titleTextStyle: const TextStyle(
-          fontSize: 18,
-          fontWeight: FontWeight.w700,
-          color: Color(0xFF15201D),
-        ),
-      ),
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: Colors.white,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Color(0xFFE2E6EA)),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Color(0xFFE2E6EA)),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide(color: scheme.primary, width: 1.4),
-        ),
-      ),
-      filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(
-          minimumSize: const Size.fromHeight(52),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
-          textStyle: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-      ),
+    SnackBar(content: Text(msg)),
   );
 }

@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:bunya_chat/core/api.dart';
 import 'package:bunya_chat/core/store.dart';
-import 'package:bunya_chat/main.dart';
+import 'package:bunya_chat/core/theme.dart';
 import 'package:bunya_chat/screens/chat_screen.dart';
 import 'package:bunya_chat/screens/map_screen.dart';
 
@@ -31,20 +31,6 @@ Message m({
       durationMs: dur,
       createdAt: DateTime.now().subtract(Duration(minutes: minsAgo)),
     );
-
-ThemeData shotTheme() {
-  final t = bunyaTheme();
-  return t.copyWith(
-    textTheme: t.textTheme.apply(fontFamily: 'Cairo'),
-    appBarTheme: t.appBarTheme
-        .copyWith(titleTextStyle: t.appBarTheme.titleTextStyle?.copyWith(fontFamily: 'Cairo')),
-    filledButtonTheme: FilledButtonThemeData(
-      style: FilledButton.styleFrom(
-        textStyle: const TextStyle(fontFamily: 'Cairo', fontSize: 16, fontWeight: FontWeight.w700),
-      ),
-    ),
-  );
-}
 
 void main() {
   testWidgets('chat screen shot', (tester) async {
@@ -81,7 +67,7 @@ void main() {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      theme: shotTheme(),
+      theme: bunyaTheme(),
       home: ChatScreen(
         group: Group(
           id: 'g1',
@@ -129,7 +115,7 @@ void main() {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      theme: shotTheme(),
+      theme: bunyaTheme(),
       home: MapScreen(
         group: Group(
             id: 'g1',
