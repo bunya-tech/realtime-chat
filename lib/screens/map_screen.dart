@@ -9,8 +9,9 @@ import '../core/store.dart';
 import '../main.dart';
 
 class MapScreen extends StatefulWidget {
-  const MapScreen({super.key, required this.group});
+  const MapScreen({super.key, required this.group, this.locationsStream});
   final Group group;
+  final Stream<List<MemberLocation>>? locationsStream;
 
   @override
   State<MapScreen> createState() => _MapScreenState();
@@ -26,7 +27,7 @@ class _MapScreenState extends State<MapScreen> {
   @override
   void initState() {
     super.initState();
-    _stream = Api.locations(widget.group.id);
+    _stream = widget.locationsStream ?? Api.locations(widget.group.id);
     _sharing = LocationService.instance.isSharing;
   }
 

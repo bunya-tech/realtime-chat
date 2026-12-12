@@ -14,8 +14,9 @@ import '../widgets/invite_sheet.dart';
 import 'map_screen.dart';
 
 class ChatScreen extends StatefulWidget {
-  const ChatScreen({super.key, required this.group});
+  const ChatScreen({super.key, required this.group, this.messagesStream});
   final Group group;
+  final Stream<List<Message>>? messagesStream;
 
   @override
   State<ChatScreen> createState() => _ChatScreenState();
@@ -35,7 +36,7 @@ class _ChatScreenState extends State<ChatScreen> {
   @override
   void initState() {
     super.initState();
-    _stream = Api.messages(widget.group.id);
+    _stream = widget.messagesStream ?? Api.messages(widget.group.id);
     Watcher.instance.openGroupId = widget.group.id;
     Watcher.instance.clear(widget.group.id);
   }
