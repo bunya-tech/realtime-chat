@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/api.dart';
 import '../core/config.dart';
 import '../core/store.dart';
+import '../core/watcher.dart';
 import '../main.dart';
 import '../widgets/invite_sheet.dart';
 import 'chat_screen.dart';
@@ -204,6 +205,7 @@ class _GroupsScreenState extends State<GroupsScreen> {
               );
             }
             final groups = snapshot.data ?? [];
+            if (groups.isNotEmpty) Watcher.instance.start(groups);
             if (groups.isEmpty) {
               return _Message(
                 icon: Icons.forum_outlined,
@@ -264,8 +266,34 @@ class _GroupsScreenState extends State<GroupsScreen> {
                               ],
                             ),
                           ),
-                          const Icon(Icons.chevron_left_rounded,
-                              color: Color(0xFFB6C2BE)),
+                          ValueListenableBuilder<Map<String, int>>(
+                            valueListenable: Watcher.instance.unread,
+                            builder: (context, counts, _) {
+                              final n = counts[g.id] ?? 0;
+                              if (n == 0) {
+                                return const Icon(Icons.chevron_left_rounded,
+                                    color: Color(0xFFB6C2BE));
+                              }
+                              return Container(
+                                margin: const EdgeInsetsDirectional.only(
+                                    start: 8),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 2),
+                                decoration: BoxDecoration(
+                                  color: scheme.primary,
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: Text(
+                                  '$n',
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
                         ],
                       ),
                     ),

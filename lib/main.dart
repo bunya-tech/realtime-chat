@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'core/config.dart';
+import 'core/notifications.dart';
 import 'core/store.dart';
 import 'screens/name_screen.dart';
 import 'screens/groups_screen.dart';
@@ -14,6 +15,7 @@ Future<void> main() async {
     anonKey: AppConfig.supabaseKey,
   );
   await Store.load();
+  await Notifications.init();
   runApp(const BunyaChatApp());
 }
 
