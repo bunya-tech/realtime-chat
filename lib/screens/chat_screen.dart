@@ -14,6 +14,7 @@ import '../widgets/avatar.dart';
 import '../widgets/empty_state.dart';
 import '../main.dart';
 import '../widgets/invite_sheet.dart';
+import 'call_screen.dart';
 import 'map_screen.dart';
 
 class ChatScreen extends StatefulWidget {
@@ -198,6 +199,15 @@ class _ChatScreenState extends State<ChatScreen> {
           ],
         ),
         actions: [
+          IconButton(
+            tooltip: 'مكالمة صوتية',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => CallScreen(group: widget.group),
+              ),
+            ),
+            icon: const Icon(Icons.call_rounded, color: B.blue),
+          ),
           IconButton(
             tooltip: 'الخريطة',
             onPressed: _openMap,
