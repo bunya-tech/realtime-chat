@@ -1,0 +1,12 @@
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+android/.gradle/
+android/local.properties
+*.iml
+.idea/
+
+# مفتاح التوقيع مش بيتحفظ في الريبو — بيتقرأ من GitHub Actions secrets وقت البناء
+android/app/bunya-release.jks
+android/key.properties
