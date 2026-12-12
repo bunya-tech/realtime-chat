@@ -27,10 +27,16 @@ jobs:
 
       - name: Restore signing key from secrets
         run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/app/bunya-release.jks
+          printf '%s%s%s%s%s' \
+            "${{ secrets.KEYSTORE_B64_1 }}" \
+            "${{ secrets.KEYSTORE_B64_2 }}" \
+            "${{ secrets.KEYSTORE_B64_3 }}" \
+            "${{ secrets.KEYSTORE_B64_4 }}" \
+            "${{ secrets.KEYSTORE_B64_5 }}" | base64 -d > android/app/bunya-release.jks
           printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=%s\nstoreFile=bunya-release.jks\n' \
             "${{ secrets.KEYSTORE_PASSWORD }}" "${{ secrets.KEY_PASSWORD }}" "${{ secrets.KEY_ALIAS }}" \
             > android/key.properties
+          ls -l android/app/bunya-release.jks android/key.properties
 
       - name: Install dependencies
         run: flutter pub get
