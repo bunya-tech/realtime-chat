@@ -42,16 +42,16 @@ jobs:
         run: flutter pub get
 
       - name: Build release APK
-        run: flutter build apk --release --no-shrink
+        run: flutter build apk --release --no-shrink --target-platform android-arm64
 
       - name: Name the APK
-        run: cp build/app/outputs/flutter-apk/app-release.apk bunya-chat-v${{ github.run_number }}.apk
+        run: cp build/app/outputs/flutter-apk/app-release.apk bunya-chat-arm64-v${{ github.run_number }}.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: bunya-chat-apk
-          path: bunya-chat-v*.apk
+          path: bunya-chat-arm64-v*.apk
 
       - name: Publish release with the APK
         uses: softprops/action-gh-release@v2
@@ -60,5 +60,5 @@ jobs:
           name: بُنية شات v1.0.${{ github.run_number }}
           body: |
             تطبيق شات جماعي لحظي (Flutter).
-            نزّل ملف APK من الأسفل وثبّته على الأندرويد.
-          files: bunya-chat-v*.apk
+            نزّل ملف APK (arm64-v8a، مناسب لكل موبايل أندرويد حديث) وثبّته.
+          files: bunya-chat-arm64-v*.apk
